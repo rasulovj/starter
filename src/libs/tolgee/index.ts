@@ -1,0 +1,1 @@
+export { tolgee } from "./tolgee";
