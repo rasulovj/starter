@@ -16,7 +16,7 @@ export default defineConfig({
   plugins: [
     {
       name: "@hey-api/client-axios",
-      runtimeConfigPath: "./src/libs/axios/axios",
+      runtimeConfigPath: "../libs/api-client/api-client",
     },
     "@hey-api/schemas",
     "zod",

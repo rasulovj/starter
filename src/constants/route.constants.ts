@@ -1,4 +1,8 @@
 export const ROUTES = {
   root: "/",
-  about: "/about",
+  overview: "/overview",
+  books: "/books",
+  authors: "/authors",
+  users: "/users",
+  settings: "/settings",
 } as const;

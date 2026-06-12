@@ -1,1 +1,1 @@
-export { client } from "./api-client";
+export { client } from "@/api/client.gen";

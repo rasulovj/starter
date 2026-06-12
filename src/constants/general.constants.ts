@@ -1,6 +1,7 @@
-export const LANGUAGES: { [key: string]: { name: string; flag: string } } = {
-  uz: { name: "O‘zbekcha", flag: "/assets/flags/uz.avif" },
-  ru: { name: "Русский", flag: "/assets/flags/ru.avif" },
+export const LANGUAGES: Record<string, { name: string }> = {
+  en: { name: "English" },
+  uz: { name: "O‘zbekcha" },
+  ru: { name: "Русский" },
 } as const;
 
-export const DEFAULT_LANGUAGE = "uz";
+export const DEFAULT_LANGUAGE = "en";

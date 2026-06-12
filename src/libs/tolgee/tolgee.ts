@@ -1,27 +1,29 @@
 import { FormatIcu } from "@tolgee/format-icu";
-import { BackendFetch, DevTools, LanguageDetector, LanguageStorage, Tolgee } from "@tolgee/react";
+import { DevTools, LanguageDetector, LanguageStorage, Tolgee } from "@tolgee/react";
 
 import { DEFAULT_LANGUAGE, LANGUAGES } from "@/constants";
 
-// NOTE: FOR DEVELOPMENT MODE ONLY
-const devOptions = import.meta.env.DEV
-  ? {
-      apiUrl: import.meta.env.APP_TOLGEE_API_URL,
-      apiKey: import.meta.env.APP_TOLGEE_API_KEY,
-    }
-  : {};
+const apiUrl = import.meta.env.APP_TOLGEE_API_URL;
+const apiKey = import.meta.env.APP_TOLGEE_API_KEY;
+
+const tolgeeOptions =
+  apiUrl && apiKey
+    ? {
+        apiUrl,
+        apiKey,
+      }
+    : {};
 
 export const tolgee = Tolgee()
   .use(DevTools())
   .use(FormatIcu())
-  .use(BackendFetch({ prefix: "/i18n", fallbackOnFail: true, timeout: 5000 }))
   .use(LanguageStorage())
   .use(LanguageDetector())
   .init({
     availableLanguages: Object.keys(LANGUAGES),
     defaultLanguage: DEFAULT_LANGUAGE,
     defaultNs: "common",
-    availableNs: ["common", "home", "about"],
+    availableNs: ["common", "dashboard", "books", "authors", "users", "settings"],
 
-    ...devOptions,
+    ...tolgeeOptions,
   });
